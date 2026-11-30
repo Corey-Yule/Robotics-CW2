@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0621a"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a7d44"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="600" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="20" y="32" font-size="17" font-weight="bold" fill="#222">BBR subsumption architecture (T-maze robot-rat)</text>
+  <text x="20" y="52" font-size="11" fill="#555">Higher layers suppress lower ones. Purely reactive: no stored marker, turn direction or phase.</text>
+
+  <!-- Sensors -->
+  <rect x="20" y="130" width="150" height="90" rx="8" fill="#e6eef7" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="95" y="162" font-size="13" font-weight="bold" text-anchor="middle" fill="#1d3b5a">Proximity</text>
+  <text x="95" y="180" font-size="12" text-anchor="middle" fill="#1d3b5a">ps0 – ps7</text>
+  <text x="95" y="198" font-size="11" text-anchor="middle" fill="#1d3b5a">(walls)</text>
+
+  <rect x="20" y="300" width="150" height="90" rx="8" fill="#fbeadb" stroke="#c0621a" stroke-width="1.5"/>
+  <text x="95" y="332" font-size="13" font-weight="bold" text-anchor="middle" fill="#7a3d0e">Ground</text>
+  <text x="95" y="350" font-size="12" text-anchor="middle" fill="#7a3d0e">gs0 – gs2</text>
+  <text x="95" y="368" font-size="11" text-anchor="middle" fill="#7a3d0e">(black marker)</text>
+
+  <!-- Proximity bus -->
+  <line x1="170" y1="175" x2="200" y2="175" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="200" y1="95" x2="200" y2="405" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="200" y1="95"  x2="248" y2="95"  stroke="#2f5d8a" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="200" y1="157" x2="248" y2="157" stroke="#2f5d8a" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="200" y1="219" x2="248" y2="219" stroke="#2f5d8a" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="200" y1="272" x2="248" y2="272" stroke="#2f5d8a" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="200" y1="343" x2="248" y2="343" stroke="#2f5d8a" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="200" y1="405" x2="248" y2="405" stroke="#2f5d8a" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- Ground line to CueReflex -->
+  <polyline points="170,365 226,365 226,290 248,290" fill="none" stroke="#c0621a" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+  <!-- Layers (top = highest priority) -->
+  <g font-size="13">
+    <rect x="250" y="70" width="340" height="50" rx="6" fill="#f4f4f4" stroke="#444"/>
+    <text x="262" y="91" font-weight="bold" fill="#222">6  StopAtGoal</text>
+    <text x="262" y="109" font-size="11" fill="#444">wall ahead + walls on both sides → stop</text>
+
+    <rect x="250" y="132" width="340" height="50" rx="6" fill="#f4f4f4" stroke="#444"/>
+    <text x="262" y="153" font-weight="bold" fill="#222">5  AvoidCollision</text>
+    <text x="262" y="171" font-size="11" fill="#444">front/diagonal wall closer than ~1 cm → veer away</text>
+
+    <rect x="250" y="194" width="340" height="50" rx="6" fill="#f4f4f4" stroke="#444"/>
+    <text x="262" y="215" font-weight="bold" fill="#222">4  TurnAtJunction</text>
+    <text x="262" y="233" font-size="11" fill="#444">wall ahead, sides open → spin away from more blocked side</text>
+
+    <rect x="250" y="256" width="340" height="50" rx="6" fill="#fbeadb" stroke="#c0621a"/>
+    <text x="262" y="277" font-weight="bold" fill="#222">3  CueReflex</text>
+    <text x="262" y="295" font-size="11" fill="#444">floor black, right wall not alongside → veer right</text>
+
+    <rect x="250" y="318" width="340" height="50" rx="6" fill="#f4f4f4" stroke="#444"/>
+    <text x="262" y="339" font-weight="bold" fill="#222">2  TurnIntoOpening</text>
+    <text x="262" y="357" font-size="11" fill="#444">hugged wall ends ahead → angle toward the gap</text>
+
+    <rect x="250" y="380" width="340" height="50" rx="6" fill="#f4f4f4" stroke="#444"/>
+    <text x="262" y="401" font-weight="bold" fill="#222">1  FollowWall</text>
+    <text x="262" y="419" font-size="11" fill="#444">wall alongside → hug the nearer wall (left on a tie)</text>
+
+    <rect x="250" y="442" width="340" height="50" rx="6" fill="#f4f4f4" stroke="#444"/>
+    <text x="262" y="463" font-weight="bold" fill="#222">0  Cruise</text>
+    <text x="262" y="481" font-size="11" fill="#444">always → drive straight</text>
+  </g>
+
+  <!-- Layer outputs into suppression nodes -->
+  <g stroke="#333" stroke-width="1.5">
+    <line x1="590" y1="95"  x2="686" y2="95"  marker-end="url(#arrow)"/>
+    <line x1="590" y1="157" x2="686" y2="157" marker-end="url(#arrow)"/>
+    <line x1="590" y1="219" x2="686" y2="219" marker-end="url(#arrow)"/>
+    <line x1="590" y1="281" x2="686" y2="281" marker-end="url(#arrow)"/>
+    <line x1="590" y1="343" x2="686" y2="343" marker-end="url(#arrow)"/>
+    <line x1="590" y1="405" x2="686" y2="405" marker-end="url(#arrow)"/>
+    <polyline points="590,467 700,467 700,419" fill="none" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Motor bus with suppression nodes -->
+  <g stroke="#333" stroke-width="2" fill="none">
+    <line x1="700" y1="393" x2="700" y2="357"/>
+    <line x1="700" y1="331" x2="700" y2="295"/>
+    <line x1="700" y1="269" x2="700" y2="233"/>
+    <line x1="700" y1="207" x2="700" y2="171"/>
+    <line x1="700" y1="145" x2="700" y2="109"/>
+    <line x1="700" y1="83" x2="700" y2="66" marker-end="url(#arrow)"/>
+  </g>
+  <g font-size="12" font-weight="bold" text-anchor="middle" fill="#222">
+    <circle cx="700" cy="95"  r="12" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="700" y="99">S</text>
+    <circle cx="700" cy="157" r="12" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="700" y="161">S</text>
+    <circle cx="700" cy="219" r="12" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="700" y="223">S</text>
+    <circle cx="700" cy="281" r="12" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="700" y="285">S</text>
+    <circle cx="700" cy="343" r="12" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="700" y="347">S</text>
+    <circle cx="700" cy="405" r="12" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="700" y="409">S</text>
+  </g>
+
+  <!-- Wheels -->
+  <rect x="620" y="22" width="160" height="44" rx="8" fill="#e5f2e7" stroke="#3a7d44" stroke-width="1.5"/>
+  <text x="700" y="41" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f4a27">Wheel motors</text>
+  <text x="700" y="58" font-size="11" text-anchor="middle" fill="#1f4a27">ωL, ωR within ±3 rad/s</text>
+
+  <!-- Environment loop -->
+  <polyline points="780,44 860,44 860,540 95,540 95,392" fill="none" stroke="#3a7d44" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#arrowGreen)"/>
+  <text x="478" y="527" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f4a27">Environment: the robot's position and heading in the maze</text>
+  <text x="478" y="560" font-size="11" text-anchor="middle" fill="#1f4a27">The cue is held here (which wall the robot hugs, then which way it is angled), not in a variable.</text>
+
+  <!-- Legend -->
+  <circle cx="732" cy="470" r="9" fill="#fff" stroke="#333" stroke-width="1.2"/>
+  <text x="732" y="474" font-size="10" font-weight="bold" text-anchor="middle">S</text>
+  <text x="746" y="468" font-size="10" fill="#444">suppression node:</text>
+  <text x="746" y="481" font-size="10" fill="#444">higher layer wins</text>
+</svg>
