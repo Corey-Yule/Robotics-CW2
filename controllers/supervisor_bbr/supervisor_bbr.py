@@ -86,8 +86,8 @@ class BBRSupervisor:
         self.traj_path = os.path.join(RESULTS_DIR, "bbr_trajectories.csv")
         with open(self.trials_path, "w", newline="") as f:
             csv.writer(f).writerow(["trial", "maze", "correct_arm", "arm_reached",
-                                    "success", "time_s", "path_length_m", "cue_memory",
-                                    "events"])
+                                    "success", "time_to_zone_s", "trial_end_s",
+                                    "path_length_m", "cue_memory", "events"])
         with open(self.traj_path, "w", newline="") as f:
             csv.writer(f).writerow(["trial", "maze", "t", "x", "z", "behaviour",
                                     "phase", "cue_memory"])
@@ -157,8 +157,10 @@ class BBRSupervisor:
         self.reset_trial(maze)
         self.send("START")
 
+        # The trial ends when the robot has stopped at the end of an arm, or at
+        # the 60 s limit. The arm scored is the first reward zone entered.
         steps_max = int(TRIAL_DURATION * 1000 / TIME_STEP)
-        arm, t, path = "NONE", 0.0, 0.0
+        arm, t, t_zone, path = "NONE", 0.0, float("nan"), 0.0
         prev = self.robot_node.getPosition()
         rows = []
         for i in range(1, steps_max + 1):
@@ -173,8 +175,9 @@ class BBRSupervisor:
             self.show("behaviour: %s   phase: %s   cue memory: %s"
                       % (behaviour, phase, "BLACK MARK SEEN" if cue else "none"), 1)
             zone = self.zone_of(x, z)
-            if zone is not None:
-                arm = zone
+            if zone is not None and arm == "NONE":
+                arm, t_zone = zone, t
+            if phase == "GOAL":
                 break
 
         success = arm == cfg["correct"]
@@ -182,17 +185,18 @@ class BBRSupervisor:
             csv.writer(f).writerows(rows)
         with open(self.trials_path, "a", newline="") as f:
             csv.writer(f).writerow([trial, maze, cfg["correct"], arm, int(success),
-                                    "%.2f" % t, "%.3f" % path, self.robot_state[2],
-                                    " | ".join(self.events)])
-        print("Trial %2d  %-24s reached %-5s (correct %-5s) %s  t=%5.2f s  path=%.2f m"
+                                    "%.2f" % t_zone, "%.2f" % t, "%.3f" % path,
+                                    self.robot_state[2], " | ".join(self.events)])
+        print("Trial %2d  %-24s reached %-5s (correct %-5s) %s  zone at %5.2f s, "
+              "stopped at %5.2f s, path %.2f m"
               % (trial, cfg["label"], arm, cfg["correct"],
-                 "SUCCESS" if success else "FAIL   ", t, path))
+                 "SUCCESS" if success else "FAIL   ", t_zone, t, path), flush=True)
         self.show("%s  trial %d: %s (%s arm, %.1f s)" % (
-            cfg["label"], trial, "SUCCESS" if success else "FAIL", arm, t), 2)
-        return success, t
+            cfg["label"], trial, "SUCCESS" if success else "FAIL", arm, t_zone), 2)
+        return success, t_zone
 
     def run_evaluation(self, repeats):
-        print("=== BBR evaluation: %d trials per maze, %.0f s max each ===" % (repeats, TRIAL_DURATION))
+        print("=== BBR evaluation: %d trials per maze, %.0f s max each ===" % (repeats, TRIAL_DURATION), flush=True)
         results = {"A": [], "B": []}
         for _ in range(repeats):
             for maze in ("A", "B"):
@@ -200,9 +204,9 @@ class BBRSupervisor:
         for maze in ("A", "B"):
             wins = [t for ok, t in results[maze] if ok]
             mean_t = sum(wins) / len(wins) if wins else float("nan")
-            print("%-24s success %d/%d   mean time to goal %.2f s"
-                  % (MAZES[maze]["label"], len(wins), repeats, mean_t))
-        print("Results written to", RESULTS_DIR)
+            print("%-24s success %d/%d   mean time to reward zone %.2f s"
+                  % (MAZES[maze]["label"], len(wins), repeats, mean_t), flush=True)
+        print("Results written to", RESULTS_DIR, flush=True)
         # Park the robot (stopped) until the next command.
         self.send("RESET")
 
@@ -210,6 +214,8 @@ class BBRSupervisor:
         print("BBR supervisor: E = evaluation, A = T-Maze A trial, B = T-Maze B trial")
         self.run_evaluation(DEFAULT_REPEATS)
         if QUIT_WHEN_DONE:
+            for _ in range(10):                  # let the console output flush
+                self.step()
             self.supervisor.simulationQuit(0)
             return
         while True:
