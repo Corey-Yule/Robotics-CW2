@@ -1,0 +1,8 @@
+trial,maze,correct_arm,arm_reached,success,time_s,path_length_m,cue_memory,events
+1,A,LEFT,LEFT,1,16.03,0.777,0,junction turn=LEFT cue=0 | turn_done steps=28
+2,B,RIGHT,RIGHT,1,15.84,0.761,1,cue_detected ground=310 thr=511 | junction turn=RIGHT cue=1 | turn_done steps=28
+3,A,LEFT,LEFT,1,16.03,0.777,0,junction turn=LEFT cue=0 | turn_done steps=28
+4,B,RIGHT,RIGHT,1,15.78,0.759,1,cue_detected ground=311 thr=511 | junction turn=RIGHT cue=1 | turn_done steps=28
+5,A,LEFT,LEFT,1,16.03,0.777,0,junction turn=LEFT cue=0 | turn_done steps=28
+6,B,RIGHT,RIGHT,1,15.84,0.761,1,cue_detected ground=310 thr=511 | junction turn=RIGHT cue=1 | turn_done steps=28
+7,A,LEFT,LEFT,1,16.03,0.777,0,junction turn=LEFT cue=0 | turn_done steps=28
