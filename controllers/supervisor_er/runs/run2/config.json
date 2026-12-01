@@ -1,0 +1,20 @@
+{
+  "seed": 2,
+  "genome_length": 91,
+  "ga": {
+    "champion_candidates": 6,
+    "champion_trials": 3,
+    "crossover_rate": 0.5,
+    "elite": 4,
+    "gene_limit": 5.0,
+    "init_range": 1.0,
+    "max_generations": 80,
+    "mutation_rate": 0.1,
+    "mutation_sigma": 0.3,
+    "pop_size": 40,
+    "solved_generations": 3,
+    "stagnation": 30,
+    "stall_time": 8.0,
+    "tournament": 3
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "stop_reason": "stagnation (30 generations without improvement)",
+  "generations": 52,
+  "evaluations": 2080,
+  "evolution_sim_time_s": 105487.61599999998,
+  "evolution_wall_time_s": 1367.2601373195648,
+  "best_ever_fitness": 3.0515149011747207,
+  "champion_candidate": 6,
+  "champion_validation_fitness": 2.9246739105774893,
+  "champion_validation_successes": 6,
+  "champion_validation_trials": 6,
+  "champion_validation_wall_time_s": 17.63684391975403,
+  "workers": 4
+}

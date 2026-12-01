@@ -1,0 +1,14 @@
+{
+  "stop_reason": "solved (best genome reached the correct zone in both mazes without wall contact, 3 generations in a row)",
+  "generations": 25,
+  "evaluations": 1000,
+  "evolution_sim_time_s": 43079.36,
+  "evolution_wall_time_s": 355.7775807380676,
+  "best_ever_fitness": 3.481943570569322,
+  "champion_candidate": 6,
+  "champion_validation_fitness": 3.481318709329221,
+  "champion_validation_successes": 6,
+  "champion_validation_trials": 6,
+  "champion_validation_wall_time_s": 8.91057014465332,
+  "workers": 4
+}
