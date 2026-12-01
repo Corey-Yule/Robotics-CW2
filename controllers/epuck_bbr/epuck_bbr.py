@@ -50,8 +50,8 @@ Sensors: ps0..ps7 (walls), gs0..gs2 (black marker). Actuators: two wheel
 velocities, bounded to +-MAX_WHEEL_SPEED (same bound as the ER controller:
 tanh output * 3). No GPS, compass, camera or wheel encoders.
 
-With the BBR supervisor the robot obeys "BBR:RESET" (stop and wait) and
-"BBR:START" (go), so every trial starts from the same pose and state.
+With the BBR supervisor the robot obeys "TM:RESET" (stop and wait) and
+"TM:START" (go), so every trial starts from the same pose and state.
 Without a supervisor it starts straight away.
 
 Only the Python standard library and the Webots ``controller`` module are used.
@@ -228,18 +228,18 @@ class BBRController:
         return "None", (0.0, 0.0)
 
     def send(self, text):
-        self.emitter.send(("BBR:" + text).encode("utf-8"))
+        self.emitter.send(("TM:" + text).encode("utf-8"))
 
     def handle_messages(self):
         while self.receiver.getQueueLength() > 0:
             message = self.receiver.getString()
             self.receiver.nextPacket()
-            if message == "BBR:RESET":
+            if message == "TM:RESET":
                 self.running = False
                 self.left_motor.setVelocity(0.0)
                 self.right_motor.setVelocity(0.0)
                 self.send("READY")
-            elif message == "BBR:START":
+            elif message == "TM:START":
                 self.running = True
 
     def run(self):
