@@ -256,8 +256,8 @@ def fig_hidden(traj_path, path):
         first.setdefault(r["maze"], r["trial"])
     series = {}
     for maze in ("A", "B"):
-        rs = [r for r in rows if r["trial"] == first.get(maze)]
-        if not rs or not rs[0]["hidden"]:
+        rs = [r for r in rows if r["trial"] == first.get(maze) and r["hidden"]]
+        if not rs:                               # (the first step has no robot report yet)
             return
         series[maze] = ([float(r["t"]) for r in rs], [[float(v) for v in r["hidden"].split(";")] for r in rs],
                         [float(r["z"]) for r in rs])

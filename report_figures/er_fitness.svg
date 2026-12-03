@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="470" viewBox="0 0 820 470" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="70.0" y="30.0" font-size="16" fill="#191919" text-anchor="start" font-weight="bold">ER fitness over evolution (population 40)</text>
+<text x="70.0" y="50.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Each generation: every genome evaluated once in T-Maze A and once in T-Maze B</text>
+<line x1="70.0" y1="363.1" x2="730.0" y2="363.1" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="367.1" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">-1</text>
+<line x1="70.0" y1="310.6" x2="730.0" y2="310.6" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="314.6" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="70.0" y1="258.1" x2="730.0" y2="258.1" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="262.1" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">1</text>
+<line x1="70.0" y1="205.6" x2="730.0" y2="205.6" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="209.6" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">2</text>
+<line x1="70.0" y1="153.0" x2="730.0" y2="153.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="157.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">3</text>
+<line x1="70.0" y1="100.5" x2="730.0" y2="100.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="104.5" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">4</text>
+<text x="70.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
+<text x="207.5" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">5</text>
+<text x="345.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">10</text>
+<text x="482.5" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">15</text>
+<text x="620.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">20</text>
+<line x1="70.0" y1="390.0" x2="730.0" y2="390.0" stroke="#999999" stroke-width="1"/>
+<text x="400.0" y="430.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">Generation</text>
+<text x="22.0" y="240.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" transform="rotate(-90 22.0 240.0)">Fitness (mean trial score)</text>
+<polygon points="70.0,281.0 97.5,271.0 125.0,236.7 152.5,236.6 180.0,236.6 207.5,223.0 235.0,223.0 262.5,153.8 290.0,134.6 317.5,134.8 345.0,134.6 372.5,134.7 400.0,134.7 427.5,134.5 455.0,133.3 482.5,131.8 510.0,128.5 537.5,128.5 565.0,132.1 592.5,131.6 620.0,131.6 647.5,131.4 675.0,128.3 702.5,127.7 730.0,127.8 730.0,258.8 702.5,340.8 675.0,351.8 647.5,346.8 620.0,318.0 592.5,354.5 565.0,378.1 537.5,366.8 510.0,284.8 482.5,286.9 455.0,362.2 427.5,376.1 400.0,352.4 372.5,336.3 345.0,338.6 317.5,367.5 290.0,384.7 262.5,382.8 235.0,379.2 207.5,374.2 180.0,375.4 152.5,374.6 125.0,376.6 97.5,376.7 70.0,381.6" fill="#999999" fill-opacity="0.15" stroke="none"/>
+<polygon points="70.0,328.9 97.5,291.7 125.0,291.3 152.5,278.5 180.0,258.3 207.5,254.1 235.0,240.4 262.5,234.3 290.0,231.2 317.5,223.1 345.0,223.4 372.5,156.3 400.0,152.8 427.5,160.9 455.0,150.2 482.5,210.9 510.0,146.1 537.5,153.5 565.0,143.8 592.5,211.1 620.0,141.6 647.5,231.5 675.0,133.8 702.5,138.0 730.0,132.0 730.0,238.6 702.5,242.7 675.0,238.2 647.5,245.8 620.0,246.4 592.5,249.6 565.0,246.8 537.5,251.6 510.0,240.8 482.5,246.7 455.0,258.6 427.5,250.2 400.0,251.6 372.5,251.2 345.0,239.1 317.5,268.3 290.0,309.9 262.5,314.3 235.0,323.0 207.5,336.2 180.0,325.5 152.5,349.4 125.0,361.0 97.5,366.5 70.0,372.4" fill="#f47230" fill-opacity="0.25" stroke="none"/>
+<line x1="70.0" y1="105.8" x2="730.0" y2="105.8" stroke="#999999" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="76.0" y="100.8" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">≈ perfect in both mazes</text>
+<line x1="70.0" y1="221.3" x2="730.0" y2="221.3" stroke="#999999" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="76.0" y="216.3" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">≈ always turning the same way</text>
+<polyline points="70.0,350.8 97.5,331.2 125.0,325.5 152.5,308.9 180.0,295.9 207.5,296.2 235.0,286.1 262.5,277.7 290.0,268.1 317.5,247.7 345.0,221.7 372.5,227.2 400.0,219.1 427.5,222.9 455.0,227.4 482.5,219.5 510.0,208.1 537.5,220.5 565.0,223.6 592.5,230.8 620.0,218.9 647.5,231.7 675.0,206.6 702.5,210.6 730.0,190.6" fill="none" stroke="#f47230" stroke-width="2" stroke-opacity="1.00" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="70.0,281.0 97.5,271.0 125.0,236.7 152.5,236.6 180.0,236.6 207.5,223.0 235.0,223.0 262.5,153.8 290.0,134.6 317.5,134.8 345.0,134.6 372.5,134.7 400.0,134.7 427.5,134.5 455.0,133.3 482.5,131.8 510.0,128.5 537.5,128.5 565.0,132.1 592.5,131.6 620.0,131.6 647.5,131.4 675.0,128.3 702.5,127.7 730.0,127.8" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="1.00" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="736.0" y="131.8" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Best</text>
+<text x="736.0" y="194.6" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Mean</text>
+<line x1="70.0" y1="452.0" x2="92.0" y2="452.0" stroke="#257de0" stroke-width="2.5"/>
+<text x="98.0" y="456.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Best</text>
+<line x1="138.0" y1="452.0" x2="160.0" y2="452.0" stroke="#f47230" stroke-width="2.5"/>
+<text x="166.0" y="456.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Mean</text>
+<rect x="206.0" y="446.0" width="22.0" height="12.0" rx="0" fill="#f47230" fill-opacity="0.25" stroke="none"/>
+<text x="234.0" y="456.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Interquartile range</text>
+<rect x="379.0" y="446.0" width="22.0" height="12.0" rx="0" fill="#999999" fill-opacity="0.25" stroke="none"/>
+<text x="407.0" y="456.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Min–max</text>
+</svg>

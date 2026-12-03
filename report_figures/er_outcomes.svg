@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="70.0" y="30.0" font-size="16" fill="#191919" text-anchor="start" font-weight="bold">Individuals reaching the correct reward zone, per generation</text>
+<text x="70.0" y="50.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Out of 40 genomes; 'both' = correct in Maze A and Maze B (uses the cue)</text>
+<line x1="70.0" y1="360.0" x2="730.0" y2="360.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="364.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="70.0" y1="290.0" x2="730.0" y2="290.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="294.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">10</text>
+<line x1="70.0" y1="220.0" x2="730.0" y2="220.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="224.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">20</text>
+<line x1="70.0" y1="150.0" x2="730.0" y2="150.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="154.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">30</text>
+<line x1="70.0" y1="80.0" x2="730.0" y2="80.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62.0" y="84.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">40</text>
+<text x="70.0" y="378.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
+<text x="207.5" y="378.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">5</text>
+<text x="345.0" y="378.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">10</text>
+<text x="482.5" y="378.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">15</text>
+<text x="620.0" y="378.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">20</text>
+<line x1="70.0" y1="360.0" x2="730.0" y2="360.0" stroke="#999999" stroke-width="1"/>
+<text x="400.0" y="400.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal">Generation</text>
+<text x="22.0" y="220.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" transform="rotate(-90 22.0 220.0)">Individuals</text>
+<polyline points="70.0,353.0 97.5,332.0 125.0,304.0 152.5,283.0 180.0,283.0 207.5,262.0 235.0,227.0 262.5,220.0 290.0,199.0 317.5,150.0 345.0,108.0 372.5,178.0 400.0,136.0 427.5,143.0 455.0,171.0 482.5,157.0 510.0,136.0 537.5,164.0 565.0,185.0 592.5,192.0 620.0,185.0 647.5,199.0 675.0,129.0 702.5,164.0 730.0,129.0" fill="none" stroke="#257de0" stroke-width="2" stroke-opacity="1.00" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="736.0" y="133.0" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Maze A</text>
+<polyline points="70.0,346.0 97.5,304.0 125.0,332.0 152.5,290.0 180.0,262.0 207.5,297.0 235.0,318.0 262.5,311.0 290.0,311.0 317.5,304.0 345.0,290.0 372.5,241.0 400.0,241.0 427.5,234.0 455.0,220.0 482.5,213.0 510.0,213.0 537.5,220.0 565.0,206.0 592.5,220.0 620.0,206.0 647.5,227.0 675.0,234.0 702.5,206.0 730.0,185.0" fill="none" stroke="#f47230" stroke-width="2" stroke-opacity="1.00" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="736.0" y="189.0" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Maze B</text>
+<polyline points="70.0,360.0 97.5,360.0 125.0,360.0 152.5,360.0 180.0,360.0 207.5,360.0 235.0,360.0 262.5,353.0 290.0,346.0 317.5,325.0 345.0,311.0 372.5,283.0 400.0,283.0 427.5,283.0 455.0,283.0 482.5,290.0 510.0,269.0 537.5,269.0 565.0,276.0 592.5,290.0 620.0,283.0 647.5,318.0 675.0,269.0 702.5,269.0 730.0,234.0" fill="none" stroke="#00b894" stroke-width="2" stroke-opacity="1.00" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="736.0" y="238.0" font-size="12" fill="#191919" text-anchor="start" font-weight="bold">Both</text>
+<line x1="70.0" y1="422.0" x2="92.0" y2="422.0" stroke="#257de0" stroke-width="2.5"/>
+<text x="98.0" y="426.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Maze A correct</text>
+<line x1="208.0" y1="422.0" x2="230.0" y2="422.0" stroke="#f47230" stroke-width="2.5"/>
+<text x="236.0" y="426.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Maze B correct</text>
+<line x1="346.0" y1="422.0" x2="368.0" y2="422.0" stroke="#00b894" stroke-width="2.5"/>
+<text x="374.0" y="426.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Both correct</text>
+</svg>

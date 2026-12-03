@@ -78,11 +78,14 @@ The specific settings:
 - **Limits:** 60 s per trial, a 32 ms time step, and wheel speeds within ±3 rad/s.
 - **Reward zones:** The crossbar band z ∈ [−0.212, −0.107] m, with x < −0.25 m for the left zone and x > 0.25 m for the right zone. Zones are judged from the robot centre, using the supervisor's position, which is used only for scoring.
 - **Outcomes:** *Success* = the first reward zone entered is the correct arm. *Wrong turn* = the first zone entered is the wrong arm. *Timeout* = no zone is entered within 60 s.
+- **End of a trial:** The trial ends at the first reward-zone entry, or at 60 s. Path length, wheel effort and contacts are therefore measured over the same part of the task for every approach. The same code (`controllers/tmaze_common/tmaze_trials.py`) runs and scores the trials for BBR, ER and SNN.
 - **Wall contact:** The robot body (radius 37 mm) comes within 2 mm of a wall. Wall positions are read from the world file. Contacts are counted as separate events, and the minimum clearance is also recorded.
 - **Wheel effort:** Σ(|ωL| + |ωR|)·Δt over the trial, in radians of wheel rotation.
 - **Also logged:** time and steps to the reward zone, path length, and the steps spent in each behaviour. The trajectory log records x, z, the active behaviour and both wheel commands at every step.
 
 ### 1.6 BBR results (20 trials per maze, no perturbation)
+
+> ⚠ These numbers were measured before trials were made to end at reward-zone entry. Then, path, effort and time ran on to the robot's stop at the end of the arm. Outcomes and contacts are unaffected. The table will be refreshed under the shared protocol when the final comparison is run. Time to reward zone will stay about the same, while path length and effort will come out shorter (about 0.75 m and 79 rad).
 
 | Metric | T-Maze A (no marker) | T-Maze B (marker) |
 |---|---|---|
@@ -156,9 +159,169 @@ These are trials 1 (Maze A) and 2 (Maze B) of the final run. In every Maze B tri
 
 ---
 
+## Task 2 — Evolutionary Robotics (ER) controller
+
+Numbers come from `controllers/supervisor_er/runs/run1..3/` (evolution) and `controllers/supervisor_er/results/` (the final controller, 20 trials per maze). Figures: `er_fitness`, `er_outcomes`, `er_seeds`, `er_hidden` and `trajectories` in `report_figures/`.
+
+### 2.1 Controller architecture, inputs, outputs and representation (2.A)
+
+The evolved controller is a small **recurrent (Elman) neural network** that maps sensor readings to the two wheel speeds every 32 ms:
+
+- h(t) = tanh(W_in·x(t) + W_rec·h(t−1) + b_h), with 5 hidden units
+- y(t) = tanh(W_out·h(t) + W_dir·x(t) + b_o), with 2 outputs
+- wheel speeds = 3 rad/s × y, so they are bounded to ±3 rad/s like every other approach
+
+Design choices:
+
+- **Why recurrent:** The marker is under the robot for only about 2.5 s, roughly 10 s before the junction, and at the junction the sensor readings are identical in both mazes. A feed-forward network maps identical inputs to identical outputs, so it could only solve the task through an embodied trick. Recurrent hidden units give evolution the option to keep the cue as internal state.
+- **Direct input → output weights (W_dir):** These let evolution find reactive wall-avoidance quickly, which leaves the hidden units free for memory.
+- **Inputs (7, each scaled to 0–1):**
+  - Six proximity sensors: front ps0/ps7, diagonal ps1/ps6 and side ps2/ps5. Each is scaled as (reading − 70)/600, so 0 means nothing in range and 1 means about 1.5 cm or closer.
+  - One ground input: the mean of gs0–gs2 as darkness, (850 − reading)/500, so 1 means black and 0 means the white floor.
+  - The rear sensors ps3/ps4 are left out because they carry nothing useful for driving forward through the maze. The three ground sensors all see the same marker, so their mean loses nothing and saves two inputs.
+- **Outputs:** left and right wheel speed, which is exactly the actuation available to BBR.
+- **Representation:** The genome is a real-valued vector of all 91 weights and biases (35 W_in + 25 W_rec + 5 b_h + 10 W_out + 14 W_dir + 2 b_o). Genes start uniform in [−1, 1] and are clipped to [−5, 5]. Real values suit Gaussian mutation and avoid binary-encoding artefacts. The small network keeps the search space at 91 dimensions.
+- **Initial state:** The hidden state is reset to zero at the start of every trial, as part of the shared RESET.
+
+**Poster version:** Recurrent network, 7 inputs (6 proximity + ground darkness) → 5 recurrent hidden units → 2 wheel speeds (±3 rad/s), with direct input→output links. The genome is 91 real-valued weights.
+
+### 2.2 Evaluating candidates by simulated navigation
+
+Every genome is evaluated by actually driving the simulated e-puck: one trial in T-Maze A and one in T-Maze B, run by the same trial code and with the same reset, start pose, 60 s limit and scoring as the final evaluation.
+
+To save time during evolution only, a trial also ends early when the robot's progress along the maze has not improved for 8 s. Such a robot is stuck or spinning, so it could not reach a zone anyway.
+
+Evaluations are spread over 4 headless Webots instances running in parallel, at low priority (`evolve_parallel.py`). The GA itself is the same code as the in-Webots serial mode, which is kept so the run can be reproduced from the Webots GUI (key S).
+
+### 2.3 The evolutionary algorithm (2.B)
+
+The GA is adapted from the Lab 4 GA (tournament selection, elitism, crossover, mutation), with the changes noted below.
+
+| Component | Choice | Why |
+|---|---|---|
+| Population initialisation | 40 random genomes, genes uniform in [−1, 1] | Small weights keep the network out of saturation at the start |
+| Evaluation | 1 trial in Maze A + 1 in Maze B per genome per generation | Both mazes every time, so a controller that ignores the cue can never score highly |
+| Parent selection | Tournament of 3 | Slightly lower selection pressure than Lab 4's 5, to keep diversity, because the "always turn left" plateau attracts the population strongly (seen in seed 1) |
+| Crossover | Uniform, applied to 50% of children | The genome is laid out layer by layer, so a fixed single cut point has no meaning |
+| Mutation | Gaussian, per-gene probability 0.1 (about 9 of 91 genes), σ = 0.3, clipped to ±5 | Refines good weight vectors instead of the uniform ±1 jumps of Lab 4, which scramble them |
+| Survivor selection | Generational replacement with elitism: the 4 best survive unchanged | Never loses the current best; offspring fill the other 36 places |
+| Re-evaluation | Every genome, elites included, is re-evaluated each generation | Sensor noise makes a single score unreliable, so an elite must keep earning its place |
+| Stopping criteria | (1) the best genome reaches the correct zone in both mazes with no wall contact, 3 generations in a row; (2) no improvement for 30 generations; (3) 80 generations | Stop when the task is solved cleanly and stably, or when the search has stalled |
+| Champion selection | The 6 best of the final generation plus the best-ever genome are re-tested 3× per maze; the highest mean wins | Protects against a lucky single evaluation |
+
+### 2.4 Fitness function (2.B)
+
+The score of one trial:
+
+| Term | Value |
+|---|---|
+| Stem progress (0–1) | + 0.5 × progress |
+| Correct-arm progress (0–1) | + 1.0 × progress |
+| Correct reward zone reached | + 2.0 + 0.5 × (1 − t/60) |
+| Wrong reward zone reached first (wrong turn) | − 1.0 |
+| No reward zone within 60 s (timeout or stalled) | − 0.25 |
+| Wall contact | − 1.0 × fraction of steps in contact, and − 0.1 per contact event (at most 5) |
+
+The genome's fitness is the mean over its trials in both mazes.
+
+- **Progress terms:** These give a gradient early in evolution, when no robot reaches a zone. Driving up the stem, then along the correct arm, already scores better than spinning.
+- **Success bonus:** The large bonus makes reaching the correct zone dominate, and the time term prefers faster solutions.
+- **Penalties:** Wrong turns, collisions and failing to finish within the limit are penalised explicitly, as the brief requires.
+
+The values were chosen so the three typical strategies separate clearly:
+
+| Strategy | Fitness |
+|---|---|
+| Solves both mazes cleanly | ≈ 3.9 |
+| Always turns the same way | ≈ (3.9 + (−0.5)) / 2 ≈ 1.7 |
+| Drives up the stem and stops | ≈ 0.25 |
+
+"Always turn left" is an easy stepping stone, but only using the cue reaches the top. Unit tests (`tests/test_er_evolution.py`) check this ordering.
+
+**Poster version:** Fitness = progress (stem + correct arm) + 2.0 for the correct reward zone (+ speed bonus) − 1.0 for a wrong turn − 0.25 for a timeout − a collision penalty, averaged over Maze A and Maze B. Using the cue scores ≈ 3.9; turning the same way every time scores ≈ 1.7.
+
+### 2.5 Fitness progression and variation across evolution (2.C)
+
+Three independent runs (seeds 1–3) used identical settings:
+
+| Run | Generations | Evaluations | First genome solving both mazes | First clean (no contact) | Stop reason | Champion validation |
+|---|---|---|---|---|---|---|
+| Seed 1 | 52 | 2080 | gen 6 | never | stagnation (30 gens) | 6/6 correct, but touches walls (fitness 2.92) |
+| Seed 2 | 42 | 1680 | gen 16 | gen 36 | solved cleanly | 6/6, fitness 3.44 |
+| **Seed 3** | 25 | 1000 | gen 7 | gen 16 | solved cleanly | **6/6, fitness 3.48 (final controller)** |
+
+**Seed 3** (`er_fitness`, `er_outcomes`):
+- **Generations 0–6:** The best fitness starts at 0.56 (random networks) and stalls on the "always the same turn" plateau (about 1.4–1.7). Robots that drive up the stem and into one arm spread through the population.
+- **Generation 7:** The first genome that uses the cue appears (2.99), and the best jumps to about 3.35 by generation 8.
+- **Generations 8–24:** The rest of the run removes wall contacts and speeds the solution up, reaching 3.48.
+- **Population mean:** It rises steadily from −0.77 to 2.28. By the last generation 18 of the 40 genomes solve both mazes, against 0 at the start.
+- **Variation:** The interquartile range stays wide (roughly 1.4 to 3.4). The population keeps "always left", "always right" and cue-using genomes side by side, which is the diversity that lets evolution keep improving.
+
+**Across runs** (`er_seeds`):
+- All three seeds found a cue-using solution within 6–16 generations, and two of the three found a contact-free one.
+- Seed 1 shows the main risk of the method. Its only cue-using genome (present from generation 7, and always scraping a wall) took one wrong turn in Maze B at generation 23. With one trial per maze, that single noisy failure dropped it from the elite, and it was lost. The population had converged on "always turn left" (about 1.8) and never recovered, so the run stopped on stagnation at generation 52.
+- Re-evaluating elites protects against lucky scores but makes a lone, fragile solution vulnerable. More trials per evaluation, or averaging an elite's scores across generations, would reduce this.
+
+**Poster version:** Cue use evolved in all 3 runs (first at generations 6–16); 2 of 3 runs evolved a contact-free solution (stopped at generations 25 and 42). Final population: 18/40 genomes solve both mazes.
+
+### 2.6 Final ER controller results (seed 3 champion, 20 trials per maze, no perturbation)
+
+| Metric | T-Maze A (no marker) | T-Maze B (marker) |
+|---|---|---|
+| Success (correct arm) | 20/20 (100%) | 20/20 (100%) |
+| Wrong turns / timeouts | 0 / 0 | 0 / 0 |
+| Wall contacts | 0 | 0 |
+| Minimum wall clearance | 8.2 ± 0.1 mm (worst 8.0) | 3.0 ± 0.2 mm (worst 2.7) |
+| Time to reward zone | 21.33 ± 0.02 s (21.31–21.34) | 21.48 ± 0.14 s (21.31–22.02) |
+| Steps to reward zone (32 ms) | 667 ± 1 | 671 ± 4 |
+| Path length (to zone) | 0.764 ± 0.001 m | 0.720 ± 0.000 m |
+| Wheel effort (to zone) | 77.6 ± 0.0 rad | 72.6 ± 0.2 rad |
+
+Values are mean ± SD (range).
+
+In Maze B the robot passes within 3 mm of a wall, close to the 2 mm contact threshold, so Maze B is where a perturbation is most likely to cause contacts. The controller is about 6 s slower than BBR, because the fitness rewards speed only weakly compared with success.
+
+**Poster version:** ER: 100% correct in both mazes (20/20 each), 0 wrong turns, 0 contacts, reward zone in ~21.4 s, path 0.72–0.76 m.
+
+### 2.7 How the evolved controller carries the cue
+
+Mean hidden-unit activity over the 20 trials per maze (figure `er_hidden`):
+
+| | h1 | h3 | h4 | Lateral offset |
+|---|---|---|---|---|
+| Before the marker (A and B identical) | −0.5 | +1.0 | +0.5 | 8 mm |
+| After the marker, Maze A | −0.54 | +0.98 | +0.50 | 7.9 mm |
+| After the marker, Maze B | **+0.77** | **−0.90** | **−0.58** | 15.5 mm |
+| At the stem end, Maze B | +0.77 | −0.89 | −0.57 | 15.3 mm |
+
+Lateral offset is the robot's x position, in mm toward the right wall.
+
+The robot drives over the marker at about 2.5–5 s. During that time three hidden units switch state: h1 goes from −0.5 to +0.8, h3 from +1.0 to −0.9 and h4 from +0.5 to −0.6. They hold their new values for the rest of the stem, about 9 s with no cue in view, and switch back only after the robot has turned into the right arm (about 17 s). Evolution found a **recurrent latch**: the self-connections keep a saturated pattern that the ground input set once. Units h2 and h5 barely change and play no part in the memory.
+
+The robot also drifts about 7 mm further to the right in Maze B, so the cue is carried by both internal state and body position. This analysis shows correlation. A clamping or ablation test would be needed to show how much each part contributes to the turn.
+
+**Poster version:** Evolution discovered memory: three recurrent hidden units flip when the robot crosses the marker and hold that state for ~9 s until the turn is made.
+
+### 2.8 Training cost vs runtime cost
+
+- **Evolution, final run (seed 3):** 1000 genome evaluations; 12.0 h of simulated driving; 5.9 min wall-clock on 4 parallel headless Webots instances; plus 9 s for champion validation.
+- **Evolution, all three runs:** 4760 evaluations; 64.2 h simulated; about 40 min wall-clock.
+- **Runtime of the final controller:** per 32 ms step, about 91 multiply-adds and 7 tanh evaluations, which is negligible. Once evolved, it is as cheap to run as BBR. Its cost lies entirely in training.
+
+### 2.9 ER points for the critical comparison
+
+- **How the cue influences later action:** Through internal recurrent state, the latch in h1/h3/h4, plus a small embodied shift. Nobody designed this; evolution found it, and it had to be measured afterwards to be understood.
+- **State vs BBR persistence:** BBR stores nothing and persistence comes from the robot–environment loop. The evolved network has genuine internal state carried across time steps (h(t−1)). It is distributed over several continuous units rather than a named flag.
+- **Interpretability:** Lower than BBR. The 91 weights don't explain the behaviour directly, and the memory became visible only by recording and comparing hidden activity.
+- **Implementation effort:** The controller itself is tiny, but the infrastructure is substantial: the GA, fitness shaping, parallel evaluation, checkpoints and champion validation. Fitness design needed care, both to escape the "always turn left" plateau and to discourage contacts.
+- **Computational cost:** It is front-loaded: 12 h of simulated driving for the final run, and 64 h over three runs. Runtime cost is negligible.
+- **Reliability of the process:** Every run evolved cue use, but only 2 of 3 found a clean solution, so results depend on the seed.
+
+---
+
 ## Pending (to fill as tasks are completed)
 
-- [ ] Task 2: ER controller, fitness and evolution (training cost vs runtime cost)
+- [x] Task 2: ER controller, fitness and evolution (training cost vs runtime cost)
 - [ ] Task 3: SNN model and neural memory
 - [ ] Shared perturbation (e.g. sensor noise or small start-heading variation) and robustness results for all three
 - [ ] Side-by-side comparison table and trajectory figure (BBR data ready in `bbr_trajectories.csv`)
