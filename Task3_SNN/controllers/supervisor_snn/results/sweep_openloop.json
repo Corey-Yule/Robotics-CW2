@@ -1,0 +1,272 @@
+{
+  "marker_s": [
+    1.92,
+    3.712
+  ],
+  "junction_s": {
+    "A": 10.976,
+    "B": 11.072
+  },
+  "rows": [
+    {
+      "parameter": "tau_m_ms",
+      "value": 5,
+      "A": {
+        "forward_rad_s": 0.0060919435620517765,
+        "GO_Hz": 1.0593220338983051,
+        "G_on_marker_Hz": 0.0,
+        "MR1_on_marker_Hz": 0.0,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 142.64112903225805,
+        "TL_TR_in_stem_Hz": 142.87079510703362,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": -287.82894736842104
+      },
+      "B": {
+        "forward_rad_s": 0.004086110470992478,
+        "GO_Hz": 1.0593220338983051,
+        "G_on_marker_Hz": 195.3125,
+        "MR1_on_marker_Hz": 332.58928571428567,
+        "MR1_before_junction_Hz": 333.1653225806452,
+        "ML_before_junction_Hz": 0.0,
+        "TL_TR_in_stem_Hz": 93.75,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 260.6907894736842
+      }
+    },
+    {
+      "parameter": "tau_m_ms",
+      "value": 10,
+      "A": {
+        "forward_rad_s": 0.04088574646715966,
+        "GO_Hz": 1.5889830508474576,
+        "G_on_marker_Hz": 0.0,
+        "MR1_on_marker_Hz": 0.0,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 77.11693548387096,
+        "TL_TR_in_stem_Hz": 76.73929663608563,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": -123.35526315789473
+      },
+      "B": {
+        "forward_rad_s": 0.03970916542454921,
+        "GO_Hz": 1.5889830508474576,
+        "G_on_marker_Hz": 138.39285714285714,
+        "MR1_on_marker_Hz": 328.125,
+        "MR1_before_junction_Hz": 333.6693548387097,
+        "ML_before_junction_Hz": 0.0,
+        "TL_TR_in_stem_Hz": 47.53787878787878,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 120.0657894736842
+      }
+    },
+    {
+      "parameter": "tau_m_ms",
+      "value": 20,
+      "A": {
+        "forward_rad_s": 2.3263120132920525,
+        "GO_Hz": 76.80084745762711,
+        "G_on_marker_Hz": 0.0,
+        "MR1_on_marker_Hz": 0.0,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 41.83467741935483,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": -21.38157894736842
+      },
+      "B": {
+        "forward_rad_s": 2.323346778444993,
+        "GO_Hz": 76.80084745762711,
+        "G_on_marker_Hz": 80.35714285714286,
+        "MR1_on_marker_Hz": 207.58928571428572,
+        "MR1_before_junction_Hz": 200.1008064516129,
+        "ML_before_junction_Hz": 0.0,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 16.44736842105263
+      }
+    },
+    {
+      "parameter": "tau_m_ms",
+      "value": 40,
+      "A": {
+        "forward_rad_s": 1.3108994312645652,
+        "GO_Hz": 41.313559322033896,
+        "G_on_marker_Hz": 0.0,
+        "MR1_on_marker_Hz": 0.0,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 21.673387096774196,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 0.0
+      },
+      "B": {
+        "forward_rad_s": 1.3108994312645652,
+        "GO_Hz": 41.313559322033896,
+        "G_on_marker_Hz": 41.85267857142857,
+        "MR1_on_marker_Hz": 39.62053571428571,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 21.673387096774196,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 0.0
+      }
+    },
+    {
+      "parameter": "tau_m_ms",
+      "value": 80,
+      "A": {
+        "forward_rad_s": 0.6770789584847973,
+        "GO_Hz": 22.245762711864405,
+        "G_on_marker_Hz": 0.0,
+        "MR1_on_marker_Hz": 0.0,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 11.088709677419356,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 0.0
+      },
+      "B": {
+        "forward_rad_s": 0.6770789584847973,
+        "GO_Hz": 22.245762711864405,
+        "G_on_marker_Hz": 22.321428571428573,
+        "MR1_on_marker_Hz": 0.0,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 11.088709677419356,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 0.0
+      }
+    },
+    {
+      "parameter": "sensor_gain",
+      "value": 0.25,
+      "A": {
+        "forward_rad_s": 2.3267926813079653,
+        "GO_Hz": 76.80084745762711,
+        "G_on_marker_Hz": 0.0,
+        "MR1_on_marker_Hz": 0.0,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 41.83467741935483,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 0.0
+      },
+      "B": {
+        "forward_rad_s": 2.3267926813079653,
+        "GO_Hz": 76.80084745762711,
+        "G_on_marker_Hz": 0.0,
+        "MR1_on_marker_Hz": 0.0,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 41.83467741935483,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 0.0
+      }
+    },
+    {
+      "parameter": "sensor_gain",
+      "value": 0.5,
+      "A": {
+        "forward_rad_s": 2.3267926813079653,
+        "GO_Hz": 76.80084745762711,
+        "G_on_marker_Hz": 0.0,
+        "MR1_on_marker_Hz": 0.0,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 41.83467741935483,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 0.0
+      },
+      "B": {
+        "forward_rad_s": 2.3267926813079653,
+        "GO_Hz": 76.80084745762711,
+        "G_on_marker_Hz": 27.34375,
+        "MR1_on_marker_Hz": 152.90178571428572,
+        "MR1_before_junction_Hz": 166.3306451612903,
+        "ML_before_junction_Hz": 0.0,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 0.0
+      }
+    },
+    {
+      "parameter": "sensor_gain",
+      "value": 1,
+      "A": {
+        "forward_rad_s": 2.3263120132920525,
+        "GO_Hz": 76.80084745762711,
+        "G_on_marker_Hz": 0.0,
+        "MR1_on_marker_Hz": 0.0,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 41.83467741935483,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": -21.38157894736842
+      },
+      "B": {
+        "forward_rad_s": 2.323346778444993,
+        "GO_Hz": 76.80084745762711,
+        "G_on_marker_Hz": 80.35714285714286,
+        "MR1_on_marker_Hz": 207.58928571428572,
+        "MR1_before_junction_Hz": 200.1008064516129,
+        "ML_before_junction_Hz": 0.0,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 16.44736842105263
+      }
+    },
+    {
+      "parameter": "sensor_gain",
+      "value": 2,
+      "A": {
+        "forward_rad_s": 2.324715692611098,
+        "GO_Hz": 76.80084745762711,
+        "G_on_marker_Hz": 0.0,
+        "MR1_on_marker_Hz": 0.0,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 41.83467741935483,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": -49.3421052631579
+      },
+      "B": {
+        "forward_rad_s": 2.3218711019909457,
+        "GO_Hz": 76.80084745762711,
+        "G_on_marker_Hz": 140.06696428571428,
+        "MR1_on_marker_Hz": 242.1875,
+        "MR1_before_junction_Hz": 200.1008064516129,
+        "ML_before_junction_Hz": 0.0,
+        "TL_TR_in_stem_Hz": 0.0,
+        "J_in_stem_Hz": 0.0,
+        "TR_minus_TL_at_junction_Hz": 53.45394736842105
+      }
+    },
+    {
+      "parameter": "sensor_gain",
+      "value": 4,
+      "A": {
+        "forward_rad_s": 1.8734341392722516,
+        "GO_Hz": 63.02966101694915,
+        "G_on_marker_Hz": 0.0,
+        "MR1_on_marker_Hz": 0.0,
+        "MR1_before_junction_Hz": 0.0,
+        "ML_before_junction_Hz": 41.83467741935483,
+        "TL_TR_in_stem_Hz": 4.204892966360855,
+        "J_in_stem_Hz": 4.204892966360855,
+        "TR_minus_TL_at_junction_Hz": -75.65789473684211
+      },
+      "B": {
+        "forward_rad_s": 1.8130961474027951,
+        "GO_Hz": 59.32203389830509,
+        "G_on_marker_Hz": 198.10267857142858,
+        "MR1_on_marker_Hz": 245.53571428571428,
+        "MR1_before_junction_Hz": 199.59677419354838,
+        "ML_before_junction_Hz": 0.0,
+        "TL_TR_in_stem_Hz": 6.0606060606060606,
+        "J_in_stem_Hz": 6.628787878787879,
+        "TR_minus_TL_at_junction_Hz": 81.41447368421052
+      }
+    }
+  ]
+}

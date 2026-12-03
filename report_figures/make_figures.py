@@ -4,10 +4,10 @@ make_figures.py -- poster/report figures as SVG, from the result CSVs (standard 
     python report_figures/make_figures.py            # all figures that have data
     python report_figures/make_figures.py --run run1 # choose the ER evolution run
 
-Writes into report_figures/:
+Writes task figures into each task's figures/ folder and cross-task ones into report_figures/:
   er_fitness.svg       best / mean fitness per generation with IQR and min-max bands
   er_outcomes.svg      individuals succeeding in Maze A, Maze B and both, per generation
-  trajectories.svg     top-down robot paths, BBR vs ER, Maze A vs Maze B (all trials)
+  trajectories.svg     top-down robot paths, BBR vs ER vs SNN, Maze A vs Maze B (all trials)
   er_hidden.svg        evolved hidden-unit activity over time, Maze A vs Maze B
 With --png, each SVG is also rendered to PNG using Microsoft Edge / Chrome (headless).
 Not part of the controllers, so it is not bound by the coursework library list.
@@ -21,7 +21,10 @@ import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-CTRL = os.path.join(ROOT, "controllers")
+BBR_CTRL = os.path.join(ROOT, "Task1_BBR", "controllers")
+ER_CTRL = os.path.join(ROOT, "Task2_ER", "controllers")
+ER_FIG = os.path.join(ROOT, "Task2_ER", "figures")
+SNN_CTRL = os.path.join(ROOT, "Task3_SNN", "controllers")
 
 # Palette: first three validated categorical slots + neutral inks.
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
@@ -238,10 +241,10 @@ def load_trajs(path):
     return [(pts, BLUE if maze == "A" else ORANGE) for (_, maze), pts in trials.items()]
 
 
-def fig_trajectories(panels, path):
+def fig_trajectories(panels, path, title="Robot paths, all evaluation trials (robot centre, top-down)"):
     size = 330
     svg = SVG(max(820, 40 + (size + 50) * len(panels)), size + 130)
-    svg.text(30, 28, "Robot paths, all evaluation trials (robot centre, top-down)", 16, TEXT, weight="bold")
+    svg.text(30, 28, title, 16, TEXT, weight="bold")
     for k, (title, trajs) in enumerate(panels):
         maze_panel(svg, 30 + k * (size + 50), 70, size, title, trajs)
     legend(svg, 30, size + 115, [("T-Maze A (no marker, correct = left)", BLUE, "line"),
@@ -326,7 +329,7 @@ def main():
     ap.add_argument("--seeds", default="run1,run2,run3", help="runs compared in er_seeds.svg")
     args = ap.parse_args()
     made = []
-    run_dir = os.path.join(CTRL, "supervisor_er", "runs", args.run)
+    run_dir = os.path.join(ER_CTRL, "supervisor_er", "runs", args.run)
     gen_csv = os.path.join(run_dir, "generations.csv")
     gens = read_csv(gen_csv) if os.path.exists(gen_csv) else []
     if gens:
@@ -335,33 +338,34 @@ def main():
             pop = json.load(f)["ga"]["pop_size"]
         for r in gens:
             r["pop"] = pop
-        fig_fitness(gens, os.path.join(HERE, "er_fitness.svg"))
-        fig_outcomes(gens, pop, os.path.join(HERE, "er_outcomes.svg"))
-        made += ["er_fitness.svg", "er_outcomes.svg"]
+        fig_fitness(gens, os.path.join(ER_FIG, "er_fitness.svg"))
+        fig_outcomes(gens, pop, os.path.join(ER_FIG, "er_outcomes.svg"))
+        made += [os.path.join(ER_FIG, "er_fitness.svg"), os.path.join(ER_FIG, "er_outcomes.svg")]
     runs = []
     for name in args.seeds.split(","):
-        p = os.path.join(CTRL, "supervisor_er", "runs", name, "generations.csv")
+        p = os.path.join(ER_CTRL, "supervisor_er", "runs", name, "generations.csv")
         if os.path.exists(p) and read_csv(p):
             runs.append((name, read_csv(p)))
     if len(runs) > 1:
-        fig_seeds(runs[:3], os.path.join(HERE, "er_seeds.svg"))
-        made.append("er_seeds.svg")
+        fig_seeds(runs[:3], os.path.join(ER_FIG, "er_seeds.svg"))
+        made.append(os.path.join(ER_FIG, "er_seeds.svg"))
     panels = []
-    for name, p in (("BBR", os.path.join(CTRL, "supervisor_bbr", "results", "bbr_trajectories.csv")),
-                    ("ER", os.path.join(CTRL, "supervisor_er", "results", "er_trajectories.csv"))):
+    for name, p in (("BBR", os.path.join(BBR_CTRL, "supervisor_bbr", "results", "bbr_trajectories.csv")),
+                    ("ER", os.path.join(ER_CTRL, "supervisor_er", "results", "er_trajectories.csv")),
+                    ("SNN", os.path.join(SNN_CTRL, "supervisor_snn", "results", "snn_trajectories.csv"))):
         if os.path.exists(p):
             panels.append((name, load_trajs(p)))
     if panels:
         fig_trajectories(panels, os.path.join(HERE, "trajectories.svg"))
-        made.append("trajectories.svg")
-    er_traj = os.path.join(CTRL, "supervisor_er", "results", "er_trajectories.csv")
+        made.append(os.path.join(HERE, "trajectories.svg"))
+    er_traj = os.path.join(ER_CTRL, "supervisor_er", "results", "er_trajectories.csv")
     if os.path.exists(er_traj):
-        fig_hidden(er_traj, os.path.join(HERE, "er_hidden.svg"))
-        if os.path.exists(os.path.join(HERE, "er_hidden.svg")):
-            made.append("er_hidden.svg")
+        fig_hidden(er_traj, os.path.join(ER_FIG, "er_hidden.svg"))
+        if os.path.exists(os.path.join(ER_FIG, "er_hidden.svg")):
+            made.append(os.path.join(ER_FIG, "er_hidden.svg"))
     if args.png:
         for m in made:
-            to_png(os.path.join(HERE, m))
+            to_png(m)
 
 
 if __name__ == "__main__":

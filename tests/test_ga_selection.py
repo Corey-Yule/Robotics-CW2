@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 
 def load_ga():
-    path = Path(__file__).resolve().parents[1] / "controllers/supervisorGA - ER/ga.py"
+    path = Path(__file__).resolve().parents[1] / "Lab4_template/controllers/supervisorGA - ER/ga.py"
     # The rate placeholders are student exercises unrelated to selection.
     source = path.read_text().replace("cp = ?", "cp = 0").replace("mp = ?", "mp = 0")
     module = types.ModuleType("ga_selection_test")
@@ -54,7 +54,7 @@ class FitnessAndMutationTests(unittest.TestCase):
         self.assertEqual(self.ga.getAverageGenotype([([0], 6.0)]), 6.0)
 
     def test_mutation_percentages_include_the_boundary(self):
-        path = Path(__file__).resolve().parents[1] / "controllers/supervisorGA - ER/ga.py"
+        path = Path(__file__).resolve().parents[1] / "Lab4_template/controllers/supervisorGA - ER/ga.py"
         source = path.read_text().replace("cp = ?", "cp = 0")
         for percentage in (0, 1, 50, 100):
             with self.subTest(percentage=percentage):

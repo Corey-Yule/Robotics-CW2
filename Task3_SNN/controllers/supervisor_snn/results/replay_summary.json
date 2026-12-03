@@ -1,0 +1,45 @@
+{
+  "intact_replay_vs_closed": {
+    "steps": 553,
+    "spike_count_mismatches": 0,
+    "max_wheel_difference_rad_s": 4.984760542292577e-05,
+    "max_membrane_difference": 4.999999999977245e-06
+  },
+  "lesion": {
+    "w_MM": 0.0
+  },
+  "closed_intact_outcome": "RIGHT",
+  "closed_lesion_outcome": "LEFT",
+  "marker_end_s": 3.712,
+  "MR1_last_spike_after_marker_s": {
+    "closed_intact": 17.696,
+    "replay_lesion": 3.744,
+    "closed_lesion": 3.744
+  },
+  "junction_first_J_s": {
+    "closed_intact": 11.072,
+    "replay_lesion": 11.072,
+    "closed_lesion": 11.104
+  },
+  "turn_spikes_TL_TR": {
+    "closed_intact": [
+      0,
+      20
+    ],
+    "replay_lesion": [
+      25,
+      0
+    ],
+    "closed_lesion": [
+      22,
+      0
+    ]
+  },
+  "replay_lesion_motor_first_differs_from_intact_replay_s": 11.072,
+  "closed_runs_max_raw_proximity_difference_before_marker_end": 79.61267320053835,
+  "closed_runs_max_wheel_difference_before_junction_rad_s": 0.8909999999999998,
+  "closed_runs_steps_to_zone": [
+    553,
+    566
+  ]
+}

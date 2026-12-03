@@ -1,0 +1,5 @@
+trial,maze,correct_arm,arm_reached,outcome,time_to_zone_s,steps_to_zone,trial_end_s,path_length_m,wheel_effort_rad,wall_contacts,contact_steps,min_clearance_mm,start_dx_mm,start_heading_deg,late_stem_rate_ML,late_stem_rate_MR1,late_stem_rate_J,late_stem_rate_TL,late_stem_rate_TR
+1,A,LEFT,LEFT,SUCCESS,17.95,561,17.95,0.784,81.2,0,0,5.3,0,0,41.8,0.0,0.0,0.0,0.0
+2,B,RIGHT,RIGHT,SUCCESS,17.70,553,17.70,0.765,79.5,0,0,4.9,0,0,0.0,200.0,0.0,0.0,0.0
+3,A,LEFT,LEFT,SUCCESS,17.70,553,17.70,0.780,80.2,0,0,4.7,0,0,41.7,0.0,0.0,0.0,0.0
+4,B,RIGHT,RIGHT,SUCCESS,17.50,547,17.50,0.760,78.7,0,0,4.7,0,0,0.0,200.2,0.0,0.0,0.0

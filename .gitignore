@@ -1,4 +1,4 @@
 # Evolution scratch files (job queue and worker logs, recreated on every run)
-controllers/supervisor_er/runs/*/jobs/
-controllers/supervisor_er/runs/*/worker_logs/
+Task2_ER/controllers/supervisor_er/runs/*/jobs/
+Task2_ER/controllers/supervisor_er/runs/*/worker_logs/
 __pycache__/

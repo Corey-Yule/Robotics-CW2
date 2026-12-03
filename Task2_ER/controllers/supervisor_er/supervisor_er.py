@@ -4,7 +4,7 @@ supervisor_er.py -- Evolutionary Robotics (ER) supervisor for the T-maze.
 Evolves the recurrent-network controller in epuck_er (er_network.py) with the
 GA in evolution.py, evaluating every candidate by actual simulated e-puck
 navigation in BOTH T-maze configurations, and evaluates the final controller
-with the shared protocol (controllers/tmaze_common/tmaze_trials.py), exactly
+with the shared protocol (common/tmaze_trials.py), exactly
 as for the BBR controller.
 
 Modes (environment variable ER_MODE):
@@ -40,7 +40,7 @@ import numpy as np
 from controller import Keyboard, Supervisor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "tmaze_common"))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "common"))   # lab4/common
 sys.path.insert(0, os.path.join(HERE, "..", "epuck_er"))
 import tmaze_trials as tm  # noqa: E402
 import er_network  # noqa: E402
@@ -116,8 +116,8 @@ class ERSupervisor:
         genome = np.load(path)
         self.maze.send_genome(genome)
         os.makedirs(RESULTS_DIR, exist_ok=True)
-        trials_path = os.path.join(RESULTS_DIR, "er_trials.csv")
-        traj_path = os.path.join(RESULTS_DIR, "er_trajectories.csv")
+        trials_path = os.path.join(RESULTS_DIR, "er_trials%s.csv" % tm.RESULT_SUFFIX)
+        traj_path = os.path.join(RESULTS_DIR, "er_trajectories%s.csv" % tm.RESULT_SUFFIX)
         with open(trials_path, "w", newline="") as f:
             csv.writer(f).writerow(tm.TRIAL_FIELDS + ["score"])
         with open(traj_path, "w", newline="") as f:

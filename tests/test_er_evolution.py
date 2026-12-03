@@ -8,8 +8,8 @@ import unittest
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "controllers", "supervisor_er"))
-sys.path.insert(0, os.path.join(ROOT, "controllers", "epuck_er"))
+sys.path.insert(0, os.path.join(ROOT, "Task2_ER", "controllers", "supervisor_er"))
+sys.path.insert(0, os.path.join(ROOT, "Task2_ER", "controllers", "epuck_er"))
 import evolution as ev  # noqa: E402
 import er_network  # noqa: E402
 

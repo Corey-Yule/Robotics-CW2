@@ -3,7 +3,7 @@ supervisor_bbr.py -- Trial manager / evaluator for the BBR T-maze controller.
 
 Runs repeated trials of T-Maze A (marker hidden -> correct arm LEFT) and
 T-Maze B (marker visible -> correct arm RIGHT) using the shared protocol in
-controllers/tmaze_common/tmaze_trials.py (same start pose, marker positions,
+common/tmaze_trials.py (same start pose, marker positions,
 32 ms step, 60 s limit, controller reset and scoring as every other approach).
 
 Evaluation trials end when the robot enters a reward zone (or at 60 s); the
@@ -18,6 +18,8 @@ Keyboard (click the 3D view first):
 Environment variables (optional, used for batch testing):
   BBR_REPEATS=<n>       trials per maze in the evaluation (default 5)
   BBR_QUIT_WHEN_DONE=1  quit Webots when the first evaluation finishes
+  TM_PERTURB=start      shared start-pose perturbation (see common/tmaze_trials.py);
+                        results go to *_perturbed.csv
 """
 
 import csv
@@ -27,7 +29,7 @@ import sys
 from controller import Keyboard, Supervisor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "tmaze_common"))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "common"))   # lab4/common
 import tmaze_trials as tm  # noqa: E402
 
 DEFAULT_REPEATS = int(os.environ.get("BBR_REPEATS", "5"))
@@ -46,8 +48,8 @@ class BBRSupervisor:
         self.trial_counter = 0
 
         os.makedirs(RESULTS_DIR, exist_ok=True)
-        self.trials_path = os.path.join(RESULTS_DIR, "bbr_trials.csv")
-        self.traj_path = os.path.join(RESULTS_DIR, "bbr_trajectories.csv")
+        self.trials_path = os.path.join(RESULTS_DIR, "bbr_trials%s.csv" % tm.RESULT_SUFFIX)
+        self.traj_path = os.path.join(RESULTS_DIR, "bbr_trajectories%s.csv" % tm.RESULT_SUFFIX)
         with open(self.trials_path, "w", newline="") as f:
             csv.writer(f).writerow(tm.TRIAL_FIELDS + ["first_cue_reflex_s", "first_junction_turn_s"]
                                    + ["steps_" + b for b in BEHAVIOURS])

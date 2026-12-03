@@ -1,0 +1,8 @@
+{
+  "maze": "B",
+  "params": {
+    "w_MM": 0.0
+  },
+  "outcome": "WRONG_TURN",
+  "arm_reached": "LEFT"
+}

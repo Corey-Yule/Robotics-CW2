@@ -1,0 +1,186 @@
+{
+  "success_95ci_percent": {
+    "BBR nominal A": {
+      "success": 20,
+      "n": 20,
+      "percent": 100.0,
+      "ci95": [
+        83.9,
+        100.0
+      ]
+    },
+    "BBR nominal B": {
+      "success": 20,
+      "n": 20,
+      "percent": 100.0,
+      "ci95": [
+        83.9,
+        100.0
+      ]
+    },
+    "BBR nominal both": {
+      "success": 40,
+      "n": 40,
+      "percent": 100.0,
+      "ci95": [
+        91.2,
+        100.0
+      ]
+    },
+    "BBR perturbed A": {
+      "success": 48,
+      "n": 60,
+      "percent": 80.0,
+      "ci95": [
+        68.2,
+        88.2
+      ]
+    },
+    "BBR perturbed B": {
+      "success": 53,
+      "n": 60,
+      "percent": 88.3,
+      "ci95": [
+        77.8,
+        94.2
+      ]
+    },
+    "BBR perturbed both": {
+      "success": 101,
+      "n": 120,
+      "percent": 84.2,
+      "ci95": [
+        76.6,
+        89.6
+      ]
+    },
+    "ER nominal A": {
+      "success": 20,
+      "n": 20,
+      "percent": 100.0,
+      "ci95": [
+        83.9,
+        100.0
+      ]
+    },
+    "ER nominal B": {
+      "success": 20,
+      "n": 20,
+      "percent": 100.0,
+      "ci95": [
+        83.9,
+        100.0
+      ]
+    },
+    "ER nominal both": {
+      "success": 40,
+      "n": 40,
+      "percent": 100.0,
+      "ci95": [
+        91.2,
+        100.0
+      ]
+    },
+    "ER perturbed A": {
+      "success": 39,
+      "n": 60,
+      "percent": 65.0,
+      "ci95": [
+        52.4,
+        75.8
+      ]
+    },
+    "ER perturbed B": {
+      "success": 60,
+      "n": 60,
+      "percent": 100.0,
+      "ci95": [
+        94.0,
+        100.0
+      ]
+    },
+    "ER perturbed both": {
+      "success": 99,
+      "n": 120,
+      "percent": 82.5,
+      "ci95": [
+        74.7,
+        88.3
+      ]
+    },
+    "SNN nominal A": {
+      "success": 20,
+      "n": 20,
+      "percent": 100.0,
+      "ci95": [
+        83.9,
+        100.0
+      ]
+    },
+    "SNN nominal B": {
+      "success": 20,
+      "n": 20,
+      "percent": 100.0,
+      "ci95": [
+        83.9,
+        100.0
+      ]
+    },
+    "SNN nominal both": {
+      "success": 40,
+      "n": 40,
+      "percent": 100.0,
+      "ci95": [
+        91.2,
+        100.0
+      ]
+    },
+    "SNN perturbed A": {
+      "success": 60,
+      "n": 60,
+      "percent": 100.0,
+      "ci95": [
+        94.0,
+        100.0
+      ]
+    },
+    "SNN perturbed B": {
+      "success": 60,
+      "n": 60,
+      "percent": 100.0,
+      "ci95": [
+        94.0,
+        100.0
+      ]
+    },
+    "SNN perturbed both": {
+      "success": 120,
+      "n": 120,
+      "percent": 100.0,
+      "ci95": [
+        96.9,
+        100.0
+      ]
+    }
+  },
+  "paired_sign_tests": {
+    "BBR_vs_ER": {
+      "starts": 40,
+      "BBR_better": 3,
+      "ER_better": 3,
+      "p_two_sided": 1.0
+    },
+    "BBR_vs_SNN": {
+      "starts": 40,
+      "BBR_better": 0,
+      "SNN_better": 7,
+      "p_two_sided": 0.015625
+    },
+    "ER_vs_SNN": {
+      "starts": 40,
+      "ER_better": 0,
+      "SNN_better": 7,
+      "p_two_sided": 0.015625
+    }
+  }
+}

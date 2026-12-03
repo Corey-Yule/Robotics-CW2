@@ -1,0 +1,12 @@
+{
+  "steps_timed": 1114,
+  "BBR_us_per_step": 2.437253138096418,
+  "ER_us_per_step": 26.21687612520561,
+  "SNN_us_per_step": 1338.8783662444937,
+  "control_period_us": 32000,
+  "ER_parameters": 91,
+  "SNN_neuron_updates_per_step": 448,
+  "BBR_percent_of_period": 0.007616416056551306,
+  "ER_percent_of_period": 0.08192773789126753,
+  "SNN_percent_of_period": 4.1839948945140435
+}

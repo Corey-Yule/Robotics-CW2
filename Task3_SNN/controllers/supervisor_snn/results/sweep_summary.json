@@ -1,0 +1,206 @@
+{
+  "tau_m_ms": {
+    "5.0": {
+      "A": {
+        "correct": 0,
+        "wrong": 0,
+        "timeout": 5,
+        "contacts": 0,
+        "n": 5,
+        "MR1_Hz": NaN,
+        "ML_Hz": NaN
+      },
+      "B": {
+        "correct": 0,
+        "wrong": 0,
+        "timeout": 5,
+        "contacts": 0,
+        "n": 5,
+        "MR1_Hz": NaN,
+        "ML_Hz": NaN
+      }
+    },
+    "10.0": {
+      "A": {
+        "correct": 0,
+        "wrong": 0,
+        "timeout": 5,
+        "contacts": 0,
+        "n": 5,
+        "MR1_Hz": NaN,
+        "ML_Hz": NaN
+      },
+      "B": {
+        "correct": 0,
+        "wrong": 0,
+        "timeout": 5,
+        "contacts": 0,
+        "n": 5,
+        "MR1_Hz": NaN,
+        "ML_Hz": NaN
+      }
+    },
+    "20.0": {
+      "A": {
+        "correct": 5,
+        "wrong": 0,
+        "timeout": 0,
+        "contacts": 0,
+        "n": 5,
+        "MR1_Hz": 0.0,
+        "ML_Hz": 41.76
+      },
+      "B": {
+        "correct": 5,
+        "wrong": 0,
+        "timeout": 0,
+        "contacts": 0,
+        "n": 5,
+        "MR1_Hz": 199.98,
+        "ML_Hz": 0.0
+      }
+    },
+    "40.0": {
+      "A": {
+        "correct": 0,
+        "wrong": 5,
+        "timeout": 0,
+        "contacts": 5,
+        "n": 5,
+        "MR1_Hz": 0.0,
+        "ML_Hz": 21.8
+      },
+      "B": {
+        "correct": 5,
+        "wrong": 0,
+        "timeout": 0,
+        "contacts": 5,
+        "n": 5,
+        "MR1_Hz": 0.0,
+        "ML_Hz": 21.78
+      }
+    },
+    "80.0": {
+      "A": {
+        "correct": 0,
+        "wrong": 4,
+        "timeout": 1,
+        "contacts": 5,
+        "n": 5,
+        "MR1_Hz": 0.0,
+        "ML_Hz": 11.1
+      },
+      "B": {
+        "correct": 4,
+        "wrong": 0,
+        "timeout": 1,
+        "contacts": 5,
+        "n": 5,
+        "MR1_Hz": 0.0,
+        "ML_Hz": 11.1
+      }
+    }
+  },
+  "sensor_gain": {
+    "0.25": {
+      "A": {
+        "correct": 0,
+        "wrong": 0,
+        "timeout": 5,
+        "contacts": 5,
+        "n": 5,
+        "MR1_Hz": 0.0,
+        "ML_Hz": 41.720000000000006
+      },
+      "B": {
+        "correct": 0,
+        "wrong": 0,
+        "timeout": 5,
+        "contacts": 10,
+        "n": 5,
+        "MR1_Hz": 0.0,
+        "ML_Hz": 41.7
+      }
+    },
+    "0.5": {
+      "A": {
+        "correct": 5,
+        "wrong": 0,
+        "timeout": 0,
+        "contacts": 8,
+        "n": 5,
+        "MR1_Hz": 0.0,
+        "ML_Hz": 41.779999999999994
+      },
+      "B": {
+        "correct": 5,
+        "wrong": 0,
+        "timeout": 0,
+        "contacts": 6,
+        "n": 5,
+        "MR1_Hz": 166.7,
+        "ML_Hz": 0.0
+      }
+    },
+    "1.0": {
+      "A": {
+        "correct": 5,
+        "wrong": 0,
+        "timeout": 0,
+        "contacts": 0,
+        "n": 5,
+        "MR1_Hz": 0.0,
+        "ML_Hz": 41.660000000000004
+      },
+      "B": {
+        "correct": 5,
+        "wrong": 0,
+        "timeout": 0,
+        "contacts": 0,
+        "n": 5,
+        "MR1_Hz": 200.04000000000002,
+        "ML_Hz": 0.0
+      }
+    },
+    "2.0": {
+      "A": {
+        "correct": 5,
+        "wrong": 0,
+        "timeout": 0,
+        "contacts": 0,
+        "n": 5,
+        "MR1_Hz": 0.0,
+        "ML_Hz": 41.7
+      },
+      "B": {
+        "correct": 5,
+        "wrong": 0,
+        "timeout": 0,
+        "contacts": 0,
+        "n": 5,
+        "MR1_Hz": 200.02,
+        "ML_Hz": 0.0
+      }
+    },
+    "4.0": {
+      "A": {
+        "correct": 0,
+        "wrong": 0,
+        "timeout": 5,
+        "contacts": 0,
+        "n": 5,
+        "MR1_Hz": 0.0,
+        "ML_Hz": 41.68
+      },
+      "B": {
+        "correct": 0,
+        "wrong": 0,
+        "timeout": 5,
+        "contacts": 0,
+        "n": 5,
+        "MR1_Hz": 200.06,
+        "ML_Hz": 0.0
+      }
+    }
+  }
+}

@@ -19,10 +19,17 @@ Robot <-> supervisor messages (Emitter/Receiver, plain text, prefix "TM:"):
 The supervisor uses its privileged knowledge of the robot position only to
 score trials; the robot never receives it.
 
+Shared perturbation (robustness test): set the environment variable
+TM_PERTURB=start before launching Webots. Trial k in each maze then starts from
+START_PERTURBATIONS[k % 20] (lateral offset, heading change) instead of the
+nominal pose, and supervisors write their results to *_perturbed files. The
+list is fixed, so every controller and both mazes get exactly the same starts.
+
 Only the Python standard library is used here.
 """
 
 import math
+import os
 import sys
 
 TIME_STEP = 32                       # ms
@@ -45,6 +52,40 @@ RIGHT_ZONE_X = 0.25
 
 ROBOT_RADIUS = 0.037                 # e-puck body radius (m)
 CONTACT_DIST = 0.002                 # body closer than 2 mm to a wall = contact
+
+# Shared perturbation: start-pose error, 5 lateral offsets x 4 heading changes.
+# The stem's inner corridor is x in [-45, +62] mm, so the robot centre has about
+# +-16 mm of room; +-8 mm keeps >= 8 mm clearance. Heading + = turned to the robot's left.
+PERTURB = os.environ.get("TM_PERTURB", "")
+if PERTURB not in ("", "start"):
+    sys.stderr.write("TM_PERTURB must be empty or 'start'\n")
+    sys.exit(1)
+RESULT_SUFFIX = "_perturbed" if PERTURB else ""
+START_PERTURBATIONS = [(dx, dh) for dh in (-15.0, -5.0, 5.0, 15.0) for dx in (-8.0, -4.0, 0.0, 4.0, 8.0)]
+
+
+def quat_from_axis_angle(axis, angle):
+    n = math.sqrt(sum(a * a for a in axis))
+    s = math.sin(angle / 2) / n
+    return (math.cos(angle / 2), axis[0] * s, axis[1] * s, axis[2] * s)
+
+
+def quat_mul(a, b):
+    w1, x1, y1, z1 = a
+    w2, x2, y2, z2 = b
+    return (w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2, w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2,
+            w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2, w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2)
+
+
+def rotated_start(heading_deg):
+    """INITIAL_ROT turned by heading_deg about the world vertical (y, NUE world)."""
+    q = quat_mul(quat_from_axis_angle((0, 1, 0), math.radians(heading_deg)),
+                 quat_from_axis_angle(INITIAL_ROT[:3], INITIAL_ROT[3]))
+    w = max(-1.0, min(1.0, q[0]))
+    angle = 2 * math.acos(w)
+    s = math.sqrt(max(1e-12, 1 - w * w))
+    return [q[1] / s, q[2] / s, q[3] / s, angle]
+
 
 # Path progress (used for ER fitness shaping and stall detection)
 STEM_START_Z = 0.35
@@ -81,6 +122,8 @@ class TMaze:
 
         self.label, self.wheels, self.extra = "None", (0.0, 0.0), []
         self.ready = False
+        self.trials_in_maze = {"A": 0, "B": 0}
+        self.start = (0.0, 0.0)                  # (lateral offset mm, heading deg) of this trial
 
     # ------------------------------------------------------------------
     def _read_walls(self):
@@ -155,11 +198,23 @@ class TMaze:
 
         self.mark_trans_field.setSFVec3f(MAZES[maze]["mark"])
         self.mark_node.resetPhysics()
-        self.trans_field.setSFVec3f(INITIAL_TRANS)
-        self.rot_field.setSFRotation(INITIAL_ROT)
+        if PERTURB:
+            k = self.trials_in_maze[maze]
+            self.start = START_PERTURBATIONS[k % len(START_PERTURBATIONS)]
+        else:
+            self.start = (0.0, 0.0)
+        self.trials_in_maze[maze] += 1
+        dx, dh = self.start
+        self.trans_field.setSFVec3f([INITIAL_TRANS[0] + dx / 1000.0, INITIAL_TRANS[1], INITIAL_TRANS[2]])
+        self.rot_field.setSFRotation(rotated_start(dh) if dh else INITIAL_ROT)
         self.robot_node.resetPhysics()
-        for _ in range(3):                       # let the robot settle on the floor
+        # Let the robot settle on the floor before the trial starts. A robot that
+        # ended the previous trial spinning can still be rocking after 3 steps, and its
+        # first ground reading then looks like the black marker (gs ~300).
+        for k in range(30):
             self.step()
+            if k >= 4 and max(abs(v) for v in self.robot_node.getVelocity()) < 1e-3:
+                break
         self.label, self.wheels, self.extra = "None", (0.0, 0.0), []
 
     def run_trial(self, maze, stop_at_zone=True, stop_label=None, stall_time=None,
@@ -189,6 +244,7 @@ class TMaze:
             "contact_steps": 0, "min_clearance_mm": float("inf"),
             "stem_progress": 0.0, "arm_progress_left": 0.0, "arm_progress_right": 0.0,
             "stalled": False, "label_steps": {}, "label_first_s": {}, "rows": [],
+            "start_dx_mm": self.start[0], "start_heading_deg": self.start[1],
         }
         prev = self.robot_node.getPosition()
         in_contact = False
@@ -259,7 +315,7 @@ class TMaze:
 
 TRIAL_FIELDS = ["trial", "maze", "correct_arm", "arm_reached", "outcome", "time_to_zone_s",
                 "steps_to_zone", "trial_end_s", "path_length_m", "wheel_effort_rad",
-                "wall_contacts", "contact_steps", "min_clearance_mm"]
+                "wall_contacts", "contact_steps", "min_clearance_mm", "start_dx_mm", "start_heading_deg"]
 
 
 def trial_row(trial, res):
@@ -271,7 +327,8 @@ def trial_row(trial, res):
             res["steps_to_zone"] if res["steps_to_zone"] > 0 else "",
             "%.2f" % res["trial_end_s"], "%.3f" % res["path_length_m"],
             "%.1f" % res["wheel_effort_rad"], res["wall_contacts"], res["contact_steps"],
-            "%.1f" % res["min_clearance_mm"]]
+            "%.1f" % res["min_clearance_mm"], "%g" % res.get("start_dx_mm", 0.0),
+            "%g" % res.get("start_heading_deg", 0.0)]
 
 
 def summarise(results_by_maze):
